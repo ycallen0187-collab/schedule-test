@@ -1,0 +1,18 @@
+name: Cron Test
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Show time
+        run: |
+          echo "Trigger: $GITHUB_EVENT_NAME"
+          echo "UTC Time:"
+          date -u
+          echo "Taiwan Time:"
+          TZ=Asia/Taipei date
